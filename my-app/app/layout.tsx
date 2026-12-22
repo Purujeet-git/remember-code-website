@@ -17,10 +17,67 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+const SITE_URL = "https://remember-code-website.vercel.app";
+const TITLE = "Remember Code — Local Memory Engine & MCP Server";
+const DESCRIPTION =
+  "Local-first procedural memory CLI and MCP server in Rust. Recall playbooks in ~7 ms with sqlite-vec and cut billed AI coding tokens by 94.5%.";
+
 export const metadata: Metadata = {
-  title: "remember-code — local-first procedural memory for AI coding agents",
-  description:
-    "Rust CLI and MCP server storing distilled engineering playbooks and GitHub code in local sqlite-vec + fastembed ONNX. ~7 ms recall, 0 embedding API calls, 94.5% fewer billed LLM tokens.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: TITLE,
+    template: "%s — Remember Code",
+  },
+  description: DESCRIPTION,
+  keywords: [
+    "remember-code",
+    "MCP server",
+    "Model Context Protocol",
+    "AI coding agent memory",
+    "sqlite-vec",
+    "fastembed",
+    "Claude Code memory",
+    "Cursor MCP",
+    "reduce LLM API cost",
+    "Rust CLI",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "remember-code",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+const softwareJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "remember-code",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Windows, macOS, Linux",
+  softwareVersion: "0.2.2",
+  license: "https://opensource.org/licenses/MIT",
+  description: DESCRIPTION,
+  url: SITE_URL,
+  codeRepository: "https://github.com/Purujeet-git/Remember-Code",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
 };
 
 const themeInitScript = `
@@ -43,6 +100,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
+        />
       </head>
       <body className="min-h-screen flex flex-col">
         <CustomCursor />

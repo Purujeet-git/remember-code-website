@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { site } from "@/content/site";
 import { CopyButton } from "./CopyButton";
 import { ScrambleText } from "./ScrambleText";
@@ -13,6 +16,9 @@ const INDEX_LINKS = [
 ];
 
 export function Footer() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+
   return (
     <footer
       id="footer"
@@ -29,12 +35,24 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="lg:col-span-2 flex lg:justify-center">
+        <div className="lg:col-span-2 flex flex-col gap-2 lg:items-center">
           <Link
             href="/docs"
             className="mono inline-flex items-center justify-center min-h-[44px] px-4 border border-[var(--line)] rounded-[2px] text-[13px] text-[var(--ink)] hover:border-[var(--signal)] hover:text-[var(--signal)] transition-colors"
           >
             <ScrambleText text="[ docs ]" durationMs={520} />
+          </Link>
+          <Link
+            href="/use-cases"
+            className="mono text-[12px] text-[var(--muted)] hover:text-[var(--ink)] underline underline-offset-4 py-1"
+          >
+            use cases
+          </Link>
+          <Link
+            href="/compare"
+            className="mono text-[12px] text-[var(--muted)] hover:text-[var(--ink)] underline underline-offset-4 py-1"
+          >
+            compare
           </Link>
         </div>
 
@@ -42,7 +60,7 @@ export function Footer() {
           {INDEX_LINKS.map((item) => (
             <a
               key={item.href}
-              href={item.href}
+              href={isHome ? item.href : `/${item.href}`}
               className="group border-b border-[var(--line)] py-1.5 md:py-2 text-[var(--ink)] hover:text-[var(--signal)] transition-colors tracking-[-0.03em] leading-[1.05] font-normal"
               style={{ fontSize: "clamp(32px, 5vw, 68px)" }}
             >

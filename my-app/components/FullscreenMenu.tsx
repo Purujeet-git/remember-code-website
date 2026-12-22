@@ -435,6 +435,26 @@ export function FullscreenMenu({
                     /docs
                   </span>
                 </Link>
+                <Link
+                  href="/use-cases"
+                  onClick={onRequestClose}
+                  className="flex items-center justify-between min-h-[48px] border-b border-[var(--line)] text-[16px] text-[var(--ink)] hover:text-[var(--signal)] transition-colors"
+                >
+                  <ScrambleText text="use cases" durationMs={680} />
+                  <span className="mono text-[12px] text-[var(--muted)]">
+                    /use-cases
+                  </span>
+                </Link>
+                <Link
+                  href="/compare"
+                  onClick={onRequestClose}
+                  className="flex items-center justify-between min-h-[48px] border-b border-[var(--line)] text-[16px] text-[var(--ink)] hover:text-[var(--signal)] transition-colors"
+                >
+                  <ScrambleText text="compare" durationMs={680} />
+                  <span className="mono text-[12px] text-[var(--muted)]">
+                    /compare
+                  </span>
+                </Link>
                 {site.footer.social.map((item) => (
                   <a
                     key={item.label}
